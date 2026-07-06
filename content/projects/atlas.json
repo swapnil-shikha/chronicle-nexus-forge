@@ -1,0 +1,32 @@
+{
+  "title": "Atlas — A Personal Reading Journal",
+  "slug": "atlas",
+  "year": 2023,
+  "summary": "An offline-first reading journal that turns highlights into a private library of ideas. No accounts, no cloud, no rush.",
+  "cover": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80",
+  "tech": ["Rust", "Tauri", "SQLite", "Svelte"],
+  "features": [
+    "Local-first storage with encrypted sync",
+    "Highlight-to-note conversion with backlinks",
+    "Beautiful export to markdown and PDF",
+    "Reading streaks without gamification pressure"
+  ],
+  "screenshots": [
+    "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "architecture": "Tauri shell around a small Rust core; SQLite for storage; Svelte for a fast, minimal UI.",
+  "github": "https://github.com/example/atlas",
+  "live": "https://atlas.example.com",
+  "challenges": [
+    "Making local-first sync feel invisible",
+    "Designing note density that scales to years of reading"
+  ],
+  "lessons": [
+    "A private tool built for one person can quietly serve thousands.",
+    "Sync is the hardest problem you don't have to solve on day one."
+  ],
+  "future": [
+    "Book cover recognition from photos",
+    "Sharable, static 'shelves' as web pages"
+  ]
+}

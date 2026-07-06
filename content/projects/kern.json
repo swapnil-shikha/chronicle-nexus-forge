@@ -1,0 +1,36 @@
+{
+  "title": "Kern — A Typographic Toolkit",
+  "slug": "kern",
+  "year": 2024,
+  "summary": "A small, opinionated command-line and library toolkit for setting long-form text on the web. Built to make good typography boring and easy.",
+  "cover": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1600&q=80",
+  "tech": ["TypeScript", "Rust", "Node", "PostCSS"],
+  "features": [
+    "Automatic optical margin correction",
+    "Hyphenation-aware measure recommendations",
+    "Grade and weight interpolation for variable fonts",
+    "One-line drop-in for MDX and Markdown pipelines"
+  ],
+  "screenshots": [
+    "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=1600&q=80",
+    "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1600&q=80"
+  ],
+  "architecture": "A Rust core exposes a small WASM module for measurement and hyphenation; the TS layer wraps it with a builder API and a Vite plugin.",
+  "videoId": "dQw4w9WgXcQ",
+  "github": "https://github.com/example/kern",
+  "live": "https://kern.example.com",
+  "challenges": [
+    "Sub-pixel measurement across browsers",
+    "Keeping the WASM payload under 40kb gzipped"
+  ],
+  "lessons": [
+    "A tiny, sharp API beats a large, generic one — every time.",
+    "Documentation is a feature, not a chore.",
+    "Ship the boring version first; the interesting version follows."
+  ],
+  "future": [
+    "Editor plugin for VS Code",
+    "Print-quality PDF export",
+    "Language packs for Japanese and Arabic"
+  ]
+}
