@@ -1,0 +1,28 @@
+{
+  "title": "Quiet Signals — A Newsletter Engine",
+  "slug": "quiet-signals",
+  "year": 2025,
+  "summary": "A static newsletter engine for writers who want beautiful email without the ceremony of a full platform. Compose in markdown, send with one command.",
+  "cover": "https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=1600&q=80",
+  "tech": ["TypeScript", "Deno", "MJML", "Postmark"],
+  "features": [
+    "Markdown-first composition with live preview",
+    "Automatic archive site generation",
+    "Subscriber file kept as plain CSV",
+    "Send scheduling with plain-text cron"
+  ],
+  "screenshots": [],
+  "architecture": "A Deno CLI that renders MJML from markdown, versions the archive to git, and ships through Postmark.",
+  "github": "https://github.com/example/quiet-signals",
+  "challenges": [
+    "Getting Outlook to respect variable line-height",
+    "Designing an archive that doesn't feel like an archive"
+  ],
+  "lessons": [
+    "The tool disappears when the writing gets easier."
+  ],
+  "future": [
+    "Plugin for footnotes-as-endnotes",
+    "Optional web-mentions integration"
+  ]
+}
