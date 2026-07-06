@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { motion, useScroll } from "framer-motion";
 import Layout from "@/components/site/Layout";
 import Markdown from "@/components/site/Markdown";
-import { extractToc, formatDate, getBlog, relatedBlogs } from "@/lib/content";
+import { extractToc, formatDate, getBlog, relatedBlogs, type BlogPost as BlogPostType, type TocItem } from "@/lib/content";
 
 export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
@@ -97,7 +97,7 @@ function BlogPost() {
               <div className="sticky top-24 pr-4">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-3">In this essay</p>
                 <ul className="space-y-2 text-sm">
-                  {toc.map((item) => (
+                  {toc.map((item: TocItem) => (
                     <li key={item.id} style={{ paddingLeft: (item.level - 2) * 12 }}>
                       <a
                         href={`#${item.id}`}
@@ -116,7 +116,7 @@ function BlogPost() {
         </div>
         {post.tags && post.tags.length > 0 ? (
           <div className="max-w-2xl mx-auto mt-16 pt-8 border-t border-border flex flex-wrap gap-2">
-            {post.tags.map((t) => (
+            {post.tags.map((t: string) => (
               <span key={t} className="text-[10px] uppercase tracking-[0.2em] px-3 py-1 border border-border text-muted-foreground">{t}</span>
             ))}
           </div>
@@ -126,7 +126,7 @@ function BlogPost() {
         <section className="max-w-5xl mx-auto px-6 mt-24 pb-24">
           <div className="divider-orn mb-10 text-[10px] uppercase tracking-[0.3em]">Read next</div>
           <div className="grid md:grid-cols-3 gap-8">
-            {related.map((r) => (
+            {related.map((r: BlogPostType) => (
               <Link key={r.slug} to="/blog/$slug" params={{ slug: r.slug }} className="group block">
                 <p className="text-[10px] uppercase tracking-[0.25em] text-accent mb-2">{r.category ?? "Essay"}</p>
                 <h3 className="font-serif text-xl leading-tight group-hover:text-accent transition-colors">{r.title}</h3>
