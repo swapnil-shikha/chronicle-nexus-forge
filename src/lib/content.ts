@@ -148,8 +148,11 @@ export type Book = {
   quotes: string[];
   notes: string;
 };
-import booksData from "/content/books/books.json";
-export const allBooks: Book[] = booksData as Book[];
+const booksModule = import.meta.glob("/content/books/books.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, Book[]>;
+export const allBooks: Book[] = Object.values(booksModule)[0] ?? [];
 
 // ---------- Achievements ----------
 export type Achievement = {
@@ -158,10 +161,13 @@ export type Achievement = {
   category: string;
   description: string;
 };
-import achievementsData from "/content/achievements/achievements.json";
-export const allAchievements: Achievement[] = (achievementsData as Achievement[]).sort(
-  (a, b) => (a.date < b.date ? 1 : -1),
-);
+const achievementsModule = import.meta.glob(
+  "/content/achievements/achievements.json",
+  { eager: true, import: "default" },
+) as Record<string, Achievement[]>;
+export const allAchievements: Achievement[] = (
+  Object.values(achievementsModule)[0] ?? []
+).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
 
 // ---------- Certificates ----------
 export type Certificate = {
@@ -171,10 +177,13 @@ export type Certificate = {
   credentialId?: string;
   url?: string;
 };
-import certificatesData from "/content/certificates/certificates.json";
-export const allCertificates: Certificate[] = (certificatesData as Certificate[]).sort(
-  (a, b) => (a.date < b.date ? 1 : -1),
-);
+const certificatesModule = import.meta.glob(
+  "/content/certificates/certificates.json",
+  { eager: true, import: "default" },
+) as Record<string, Certificate[]>;
+export const allCertificates: Certificate[] = (
+  Object.values(certificatesModule)[0] ?? []
+).slice().sort((a, b) => (a.date < b.date ? 1 : -1));
 
 // ---------- Timeline ----------
 export type TimelineEvent = {
@@ -184,10 +193,13 @@ export type TimelineEvent = {
   description: string;
   type: "milestone" | "work" | "study" | "life" | "project";
 };
-import timelineData from "/content/timeline/timeline.json";
-export const allTimeline: TimelineEvent[] = (timelineData as TimelineEvent[]).sort(
-  (a, b) => (a.year < b.year ? 1 : -1),
-);
+const timelineModule = import.meta.glob("/content/timeline/timeline.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, TimelineEvent[]>;
+export const allTimeline: TimelineEvent[] = (
+  Object.values(timelineModule)[0] ?? []
+).slice().sort((a, b) => (a.year < b.year ? 1 : -1));
 
 // ---------- Gallery ----------
 const galleryFiles = import.meta.glob(
