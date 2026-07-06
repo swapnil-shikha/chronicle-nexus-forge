@@ -17,6 +17,7 @@ import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
+import { Route as NotesSlugRouteImport } from './routes/notes.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 
 const TimelineRoute = TimelineRouteImport.update({
@@ -59,6 +60,11 @@ const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
   path: '/$slug',
   getParentRoute: () => ProjectsRoute,
 } as any)
+const NotesSlugRoute = NotesSlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => NotesRoute,
+} as any)
 const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
@@ -70,10 +76,11 @@ export interface FileRoutesByFullPath {
   '/blog': typeof BlogRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/library': typeof LibraryRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/projects': typeof ProjectsRouteWithChildren
   '/timeline': typeof TimelineRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesByTo {
@@ -81,10 +88,11 @@ export interface FileRoutesByTo {
   '/blog': typeof BlogRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/library': typeof LibraryRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/projects': typeof ProjectsRouteWithChildren
   '/timeline': typeof TimelineRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRoutesById {
@@ -93,10 +101,11 @@ export interface FileRoutesById {
   '/blog': typeof BlogRouteWithChildren
   '/gallery': typeof GalleryRoute
   '/library': typeof LibraryRoute
-  '/notes': typeof NotesRoute
+  '/notes': typeof NotesRouteWithChildren
   '/projects': typeof ProjectsRouteWithChildren
   '/timeline': typeof TimelineRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/notes/$slug': typeof NotesSlugRoute
   '/projects/$slug': typeof ProjectsSlugRoute
 }
 export interface FileRouteTypes {
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/timeline'
     | '/blog/$slug'
+    | '/notes/$slug'
     | '/projects/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -121,6 +131,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/timeline'
     | '/blog/$slug'
+    | '/notes/$slug'
     | '/projects/$slug'
   id:
     | '__root__'
@@ -132,6 +143,7 @@ export interface FileRouteTypes {
     | '/projects'
     | '/timeline'
     | '/blog/$slug'
+    | '/notes/$slug'
     | '/projects/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -140,7 +152,7 @@ export interface RootRouteChildren {
   BlogRoute: typeof BlogRouteWithChildren
   GalleryRoute: typeof GalleryRoute
   LibraryRoute: typeof LibraryRoute
-  NotesRoute: typeof NotesRoute
+  NotesRoute: typeof NotesRouteWithChildren
   ProjectsRoute: typeof ProjectsRouteWithChildren
   TimelineRoute: typeof TimelineRoute
 }
@@ -203,6 +215,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsSlugRouteImport
       parentRoute: typeof ProjectsRoute
     }
+    '/notes/$slug': {
+      id: '/notes/$slug'
+      path: '/$slug'
+      fullPath: '/notes/$slug'
+      preLoaderRoute: typeof NotesSlugRouteImport
+      parentRoute: typeof NotesRoute
+    }
     '/blog/$slug': {
       id: '/blog/$slug'
       path: '/$slug'
@@ -223,6 +242,16 @@ const BlogRouteChildren: BlogRouteChildren = {
 
 const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 
+interface NotesRouteChildren {
+  NotesSlugRoute: typeof NotesSlugRoute
+}
+
+const NotesRouteChildren: NotesRouteChildren = {
+  NotesSlugRoute: NotesSlugRoute,
+}
+
+const NotesRouteWithChildren = NotesRoute._addFileChildren(NotesRouteChildren)
+
 interface ProjectsRouteChildren {
   ProjectsSlugRoute: typeof ProjectsSlugRoute
 }
@@ -240,7 +269,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogRoute: BlogRouteWithChildren,
   GalleryRoute: GalleryRoute,
   LibraryRoute: LibraryRoute,
-  NotesRoute: NotesRoute,
+  NotesRoute: NotesRouteWithChildren,
   ProjectsRoute: ProjectsRouteWithChildren,
   TimelineRoute: TimelineRoute,
 }
