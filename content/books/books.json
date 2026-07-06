@@ -1,0 +1,79 @@
+[
+  {
+    "slug": "the-creative-act",
+    "title": "The Creative Act: A Way of Being",
+    "author": "Rick Rubin",
+    "cover": "https://images-na.ssl-images-amazon.com/images/I/71C0IEP3lqL.jpg",
+    "rating": 5,
+    "status": "finished",
+    "started": "2025-02-14",
+    "finished": "2025-03-02",
+    "summary": "A meditative field guide to living as an artist. Rubin frames creativity as a way of paying attention rather than a set of techniques.",
+    "takeaways": [
+      "The work is a mirror of how you spend your days.",
+      "Constraints are the shape of freedom.",
+      "Trust your taste before it can explain itself."
+    ],
+    "quotes": [
+      "The best art divides the audience.",
+      "We can't know what beauty is until we've spent time with what isn't."
+    ],
+    "notes": "Reads best in small doses, mornings, tea getting cold beside you."
+  },
+  {
+    "slug": "annie-dillard-pilgrim",
+    "title": "Pilgrim at Tinker Creek",
+    "author": "Annie Dillard",
+    "cover": "https://images-na.ssl-images-amazon.com/images/I/71t4GuxLCuL.jpg",
+    "rating": 5,
+    "status": "finished",
+    "started": "2024-09-10",
+    "finished": "2024-11-20",
+    "summary": "A year of watching water, weather, and small creatures with such intensity the world starts to hum.",
+    "takeaways": [
+      "Attention is a form of devotion.",
+      "Prose can carry the weight of prayer."
+    ],
+    "quotes": [
+      "Beauty and grace are performed whether or not we will or sense them."
+    ],
+    "notes": "Read alongside a notebook. Every chapter loosens something."
+  },
+  {
+    "slug": "designing-data-intensive-applications",
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann",
+    "cover": "https://images-na.ssl-images-amazon.com/images/I/91YfNb49PLL.jpg",
+    "rating": 5,
+    "status": "finished",
+    "started": "2024-05-01",
+    "finished": "2024-08-15",
+    "summary": "The definitive tour of the storage, replication, and streaming ideas underneath every serious system.",
+    "takeaways": [
+      "Every system is a set of trade-offs made explicit.",
+      "Understand the log and half of distributed systems becomes obvious."
+    ],
+    "quotes": [
+      "Reliability, scalability, and maintainability are not features; they are ways of thinking."
+    ],
+    "notes": "The end-of-chapter references are almost a second book on their own."
+  },
+  {
+    "slug": "on-writing-well",
+    "title": "On Writing Well",
+    "author": "William Zinsser",
+    "cover": "https://images-na.ssl-images-amazon.com/images/I/71b6VfSAQ+L.jpg",
+    "rating": 4,
+    "status": "reading",
+    "started": "2026-05-20",
+    "summary": "A classic on writing clean, human non-fiction. Every rule earns its keep.",
+    "takeaways": [
+      "Cut every word the sentence can survive without.",
+      "Voice matters more than style."
+    ],
+    "quotes": [
+      "Writing is thinking on paper."
+    ],
+    "notes": "Re-reading between shipping cycles."
+  }
+]
