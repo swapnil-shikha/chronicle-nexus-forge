@@ -1,216 +1,313 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import Layout from "@/components/site/Layout";
-import heroImg from "@/assets/hero-desk.jpg";
-import { allBlogs, allProjects, allNotes, formatDate } from "@/lib/content";
+import portrait from "@/assets/portrait.jpg";
+import {
+  allBlogs,
+  allProjects,
+  allNotes,
+  allGallery,
+  formatDate,
+} from "@/lib/content";
+import { Heart, Bookmark, Grid3x3, BookHeart, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
+type FeedItem = {
+  key: string;
+  title: string;
+  meta: string;
+  excerpt?: string;
+  to: string;
+  params?: Record<string, string>;
+  image?: string;
+  kind: "story" | "project" | "diary";
+  tall?: boolean;
+};
+
 function Index() {
-  const featuredEssay = allBlogs[0];
-  const recentEssays = allBlogs.slice(0, 3);
-  const recentProjects = allProjects.slice(0, 2);
-  const recentNotes = allNotes.slice(0, 3);
+  const stats = [
+    { label: "stories", value: allBlogs.length },
+    { label: "projects", value: allProjects.length },
+    { label: "diaries", value: allNotes.length },
+  ];
+
+  const feed: FeedItem[] = [
+    ...allBlogs.map((b, i) => ({
+      key: `b-${b.slug}`,
+      title: b.title,
+      meta: `Story · ${formatDate(b.date)}`,
+      excerpt: b.excerpt,
+      to: "/blog/$slug",
+      params: { slug: b.slug },
+      image: b.cover,
+      kind: "story" as const,
+      tall: i % 3 === 0,
+    })),
+    ...allProjects.map((p) => ({
+      key: `p-${p.slug}`,
+      title: p.title,
+      meta: `Project · ${p.year}`,
+      excerpt: p.summary,
+      to: "/projects/$slug",
+      params: { slug: p.slug },
+      image: p.cover,
+      kind: "project" as const,
+      tall: false,
+    })),
+    ...allNotes.map((n, i) => ({
+      key: `n-${n.slug}`,
+      title: n.title,
+      meta: `Diary · ${formatDate(n.date)}`,
+      excerpt: n.excerpt,
+      to: "/notes/$slug",
+      params: { slug: n.slug },
+      image: allGallery[i % Math.max(allGallery.length, 1)]?.src,
+      kind: "diary" as const,
+      tall: i % 2 === 1,
+    })),
+  ];
+
+  const highlights = [
+    { label: "diary", to: "/notes", emoji: "📔" },
+    { label: "projects", to: "/projects", emoji: "✿" },
+    { label: "stories", to: "/blog", emoji: "☾" },
+    { label: "books", to: "/library", emoji: "✎" },
+    { label: "moments", to: "/gallery", emoji: "❀" },
+    { label: "since '24", to: "/timeline", emoji: "✧" },
+    { label: "about me", to: "/about", emoji: "♡" },
+  ] as const;
 
   return (
     <Layout>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <img
-            src={heroImg}
-            alt=""
-            className="w-full h-full object-cover opacity-40"
-            width={1920}
-            height={1080}
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/70 to-background" />
-        </div>
-        <div className="max-w-5xl mx-auto px-6 pt-24 pb-32 md:pt-36 md:pb-44">
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-[11px] uppercase tracking-[0.35em] text-accent mb-6"
-          >
-            Volume I · A Slow Journal
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1 }}
-            className="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] tracking-tight text-foreground max-w-4xl"
-          >
-            A quiet corner of the internet for{" "}
-            <em className="text-accent">long-form</em> writing,{" "}
-            <em className="text-accent">built things</em>, and the{" "}
-            <em className="text-accent">books</em> that shaped them.
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="mt-8 max-w-xl text-lg text-muted-foreground font-serif italic"
-          >
-            Essays kept in plain text. Projects kept in the open. A private
-            library made public, one shelf at a time.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <Link
-              to="/blog"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-foreground text-background text-sm tracking-wide hover:bg-foreground/85 transition-colors"
+      <div
+        aria-hidden
+        className="pointer-events-none fixed inset-0 -z-10 opacity-80"
+        style={{
+          background:
+            "radial-gradient(1200px 600px at 85% -10%, oklch(0.88 0.15 350 / 0.7), transparent 60%), radial-gradient(900px 500px at -10% 30%, oklch(0.92 0.09 340 / 0.6), transparent 60%), linear-gradient(180deg, oklch(0.985 0.012 350), oklch(0.97 0.03 345))",
+        }}
+      />
+
+      {/* Profile header */}
+      <section className="max-w-6xl mx-auto px-6 pt-10 md:pt-16 pb-10">
+        <div className="grid gap-10 md:gap-16 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-center">
+          <div className="order-2 md:order-1">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="text-[11px] uppercase tracking-[0.35em] text-accent mb-4 flex items-center gap-2"
             >
-              Begin reading
-            </Link>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm tracking-wide hover:bg-muted transition-colors"
+              <Sparkles className="h-3 w-3" /> soft launch · girl on the internet
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.1 }}
+              className="font-serif italic text-5xl md:text-6xl lg:text-7xl leading-[1] text-foreground"
             >
-              See what I've made
-            </Link>
-          </motion.div>
+              hi, i'm <span className="text-accent">Atelier</span> ♡
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2 }}
+              className="mt-6 max-w-md text-lg text-muted-foreground font-serif"
+            >
+              a soft little corner of the internet — where i collect stories,
+              build tiny projects, and keep a diary in public. mostly pink.
+              always slow.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.3 }}
+              className="mt-8 flex gap-6"
+            >
+              {stats.map((s) => (
+                <div key={s.label} className="text-left">
+                  <div className="font-serif text-3xl text-foreground">
+                    {s.value}
+                  </div>
+                  <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.4 }}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <Link
+                to="/blog"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity shadow-lg shadow-accent/30"
+              >
+                <Heart className="h-4 w-4" /> Read stories
+              </Link>
+              <Link
+                to="/notes"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent/40 bg-background/60 backdrop-blur text-sm text-foreground hover:bg-accent/10 transition-colors"
+              >
+                <BookHeart className="h-4 w-4" /> Peek my diary
+              </Link>
+            </motion.div>
+          </div>
+
+          <div className="order-1 md:order-2 relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, rotate: -2 }}
+              animate={{ opacity: 1, scale: 1, rotate: 0 }}
+              transition={{ duration: 0.9, ease: "easeOut" }}
+              className="relative aspect-[4/5] w-full max-w-md ml-auto"
+            >
+              <div
+                aria-hidden
+                className="absolute -inset-4 rounded-[2rem] blur-2xl opacity-70"
+                style={{
+                  background:
+                    "conic-gradient(from 120deg, oklch(0.75 0.25 350), oklch(0.85 0.18 320), oklch(0.9 0.14 30), oklch(0.75 0.25 350))",
+                }}
+              />
+              <div className="relative h-full w-full overflow-hidden rounded-[2rem] border-4 border-background shadow-[0_30px_80px_-30px_oklch(0.5_0.25_350/0.5)]">
+                <img
+                  src={portrait}
+                  alt="Portrait"
+                  width={768}
+                  height={1024}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-4 -left-4 rounded-full bg-background/90 backdrop-blur px-4 py-2 shadow-lg border border-accent/30 text-xs font-serif italic text-foreground">
+                ♡ made with love
+              </div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Featured essay */}
-      {featuredEssay ? (
-        <section className="max-w-5xl mx-auto px-6 py-20 border-t border-border">
-          <div className="divider-orn mb-12 text-[10px] uppercase tracking-[0.3em]">
-            Featured Essay
-          </div>
-          <Link to="/blog/$slug" params={{ slug: featuredEssay.slug }} className="group block">
-            <p className="text-xs uppercase tracking-[0.2em] text-accent mb-3">
-              {featuredEssay.category ?? "Essay"} · {formatDate(featuredEssay.date)} · {featuredEssay.readingMinutes} min
-            </p>
-            <h2 className="font-serif text-4xl md:text-5xl leading-tight text-foreground group-hover:text-accent transition-colors max-w-3xl">
-              {featuredEssay.title}
-            </h2>
-            <p className="mt-5 max-w-2xl text-lg text-muted-foreground font-serif">
-              {featuredEssay.excerpt}
-            </p>
-            <span className="mt-6 inline-block text-sm underline underline-offset-4 decoration-accent">
-              Continue reading →
-            </span>
-          </Link>
-        </section>
-      ) : null}
-
-      {/* Recent essays list */}
-      <section className="max-w-5xl mx-auto px-6 py-16 border-t border-border">
-        <div className="flex items-end justify-between mb-10">
-          <h2 className="font-serif text-3xl text-foreground">Recent essays</h2>
-          <Link to="/blog" className="text-sm text-muted-foreground hover:text-foreground">
-            All essays →
-          </Link>
+      {/* Highlights */}
+      <section className="max-w-6xl mx-auto px-6 pb-6">
+        <div className="flex gap-5 overflow-x-auto pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {highlights.map((h) => (
+            <Link
+              key={h.label}
+              to={h.to}
+              className="flex flex-col items-center gap-2 shrink-0 group"
+            >
+              <div
+                className="h-20 w-20 rounded-full p-[3px]"
+                style={{
+                  background:
+                    "conic-gradient(from 0deg, oklch(0.7 0.28 350), oklch(0.85 0.18 320), oklch(0.75 0.25 30), oklch(0.7 0.28 350))",
+                }}
+              >
+                <div className="h-full w-full rounded-full bg-background grid place-items-center text-2xl group-hover:scale-105 transition-transform">
+                  {h.emoji}
+                </div>
+              </div>
+              <span className="text-[11px] tracking-wide text-muted-foreground group-hover:text-foreground">
+                {h.label}
+              </span>
+            </Link>
+          ))}
         </div>
-        <ul className="divide-y divide-border">
-          {recentEssays.map((post, i) => (
-            <motion.li
-              key={post.slug}
-              initial={{ opacity: 0, y: 8 }}
+      </section>
+
+      {/* Tab bar */}
+      <section className="max-w-6xl mx-auto px-6 border-t border-accent/20">
+        <div className="flex items-center justify-center gap-10 py-4">
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-foreground border-t-2 border-accent -mt-[1px] pt-4">
+            <Grid3x3 className="h-3.5 w-3.5" /> feed
+          </div>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground pt-4">
+            <Bookmark className="h-3.5 w-3.5" /> saved
+          </div>
+          <div className="flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-muted-foreground pt-4">
+            <Heart className="h-3.5 w-3.5" /> loved
+          </div>
+        </div>
+      </section>
+
+      {/* Pinterest-y masonry feed */}
+      <section className="max-w-6xl mx-auto px-6 py-8 pb-24">
+        <div className="columns-2 md:columns-3 lg:columns-4 gap-4 [column-fill:_balance]">
+          {feed.map((item, i) => (
+            <motion.div
+              key={item.key}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.4, delay: i * 0.05 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: (i % 8) * 0.04 }}
+              className="mb-4 break-inside-avoid"
             >
               <Link
-                to="/blog/$slug"
-                params={{ slug: post.slug }}
-                className="grid md:grid-cols-[10rem_1fr_auto] gap-4 py-6 items-baseline group"
+                to={item.to}
+                params={item.params as never}
+                className="group block rounded-2xl overflow-hidden bg-card border border-accent/15 hover:border-accent/50 shadow-sm hover:shadow-xl hover:shadow-accent/10 transition-all"
               >
-                <span className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                  {formatDate(post.date)}
-                </span>
-                <div>
-                  <h3 className="font-serif text-2xl leading-tight text-foreground group-hover:text-accent transition-colors">
-                    {post.title}
+                {item.image ? (
+                  <div
+                    className={`overflow-hidden bg-muted ${
+                      item.tall ? "aspect-[3/4]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                    />
+                  </div>
+                ) : (
+                  <div
+                    className={`grid place-items-center p-6 ${
+                      item.tall ? "aspect-[3/4]" : "aspect-[4/3]"
+                    }`}
+                    style={{
+                      background:
+                        item.kind === "diary"
+                          ? "linear-gradient(135deg, oklch(0.92 0.08 350), oklch(0.88 0.12 320))"
+                          : item.kind === "story"
+                            ? "linear-gradient(135deg, oklch(0.94 0.06 30), oklch(0.9 0.1 350))"
+                            : "linear-gradient(135deg, oklch(0.9 0.1 340), oklch(0.85 0.15 350))",
+                    }}
+                  >
+                    <p className="font-serif italic text-2xl text-center text-foreground/80 line-clamp-4">
+                      {item.title}
+                    </p>
+                  </div>
+                )}
+                <div className="p-4">
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-accent mb-1.5">
+                    {item.meta}
+                  </p>
+                  <h3 className="font-serif text-lg leading-tight text-foreground group-hover:text-accent transition-colors">
+                    {item.title}
                   </h3>
-                  <p className="mt-1 text-sm text-muted-foreground max-w-xl">
-                    {post.excerpt}
-                  </p>
+                  {item.excerpt ? (
+                    <p className="mt-1.5 text-sm text-muted-foreground line-clamp-2">
+                      {item.excerpt}
+                    </p>
+                  ) : null}
+                  <div className="mt-3 flex items-center gap-3 text-muted-foreground text-xs">
+                    <span className="inline-flex items-center gap-1">
+                      <Heart className="h-3 w-3" /> {(i * 7 + 12) % 200}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Bookmark className="h-3 w-3" /> save
+                    </span>
+                  </div>
                 </div>
-                <span className="text-xs text-muted-foreground whitespace-nowrap">
-                  {post.readingMinutes} min
-                </span>
               </Link>
-            </motion.li>
+            </motion.div>
           ))}
-        </ul>
-      </section>
-
-      {/* Projects preview */}
-      <section className="max-w-5xl mx-auto px-6 py-16 border-t border-border">
-        <div className="flex items-end justify-between mb-10">
-          <h2 className="font-serif text-3xl text-foreground">Selected projects</h2>
-          <Link to="/projects" className="text-sm text-muted-foreground hover:text-foreground">
-            All projects →
-          </Link>
-        </div>
-        <div className="grid md:grid-cols-2 gap-8">
-          {recentProjects.map((p) => (
-            <Link
-              key={p.slug}
-              to="/projects/$slug"
-              params={{ slug: p.slug }}
-              className="group block"
-            >
-              {p.cover ? (
-                <div className="aspect-[4/3] overflow-hidden bg-muted mb-4">
-                  <img
-                    src={p.cover}
-                    alt={p.title}
-                    loading="lazy"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                  />
-                </div>
-              ) : null}
-              <p className="text-xs uppercase tracking-[0.2em] text-accent mb-1">
-                {p.year}
-              </p>
-              <h3 className="font-serif text-2xl text-foreground group-hover:text-accent transition-colors">
-                {p.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted-foreground">{p.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* Notes strip */}
-      <section className="bg-muted/40 border-y border-border">
-        <div className="max-w-5xl mx-auto px-6 py-16">
-          <div className="flex items-end justify-between mb-10">
-            <h2 className="font-serif text-3xl text-foreground">Field notes</h2>
-            <Link to="/notes" className="text-sm text-muted-foreground hover:text-foreground">
-              All notes →
-            </Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-6">
-            {recentNotes.map((n) => (
-              <Link
-                key={n.slug}
-                to="/notes/$slug"
-                params={{ slug: n.slug }}
-                className="block p-6 bg-background border border-border hover:border-accent transition-colors"
-              >
-                <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">
-                  {formatDate(n.date)}
-                </p>
-                <h3 className="font-serif text-xl text-foreground">{n.title}</h3>
-                {n.excerpt ? (
-                  <p className="mt-2 text-sm text-muted-foreground font-serif italic">
-                    {n.excerpt}
-                  </p>
-                ) : null}
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
     </Layout>

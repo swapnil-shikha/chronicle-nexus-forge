@@ -1,5 +1,10 @@
 import matter from "gray-matter";
-import readingTime from "reading-time";
+
+function readingTime(content: string) {
+  const words = content.trim().split(/\s+/).filter(Boolean).length;
+  const minutes = words / 220;
+  return { minutes, words };
+}
 
 export type BlogFrontmatter = {
   title: string;

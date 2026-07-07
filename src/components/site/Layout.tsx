@@ -6,13 +6,9 @@ import SearchDialog from "./SearchDialog";
 
 const nav = [
   { to: "/", label: "Home" },
-  { to: "/blog", label: "Essays" },
   { to: "/projects", label: "Projects" },
-  { to: "/library", label: "Library" },
-  { to: "/notes", label: "Notes" },
-  { to: "/gallery", label: "Gallery" },
-  { to: "/timeline", label: "Timeline" },
-  { to: "/about", label: "About" },
+  { to: "/blog", label: "Stories" },
+  { to: "/notes", label: "Personal Diaries" },
 ] as const;
 
 export default function Layout({ children }: { children: ReactNode }) {
