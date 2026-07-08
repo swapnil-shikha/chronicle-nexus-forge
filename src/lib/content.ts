@@ -1,9 +1,38 @@
-import matter from "gray-matter";
-
 function readingTime(content: string) {
   const words = content.trim().split(/\s+/).filter(Boolean).length;
   const minutes = words / 220;
   return { minutes, words };
+}
+
+// Minimal YAML-ish frontmatter parser (browser-safe, no Buffer).
+// Supports: string, number, boolean, and inline [a, b, "c"] arrays.
+function parseFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
+  const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(raw);
+  if (!m) return { data: {}, content: raw };
+  const [, block, content] = m;
+  const data: Record<string, unknown> = {};
+  for (const line of block.split(/\r?\n/)) {
+    const mm = /^([A-Za-z0-9_-]+)\s*:\s*(.*)$/.exec(line);
+    if (!mm) continue;
+    const key = mm[1];
+    let val: string = mm[2].trim();
+    if (!val) { data[key] = ""; continue; }
+    if (val.startsWith("[") && val.endsWith("]")) {
+      data[key] = val
+        .slice(1, -1)
+        .split(",")
+        .map((s) => s.trim().replace(/^["']|["']$/g, ""))
+        .filter(Boolean);
+      continue;
+    }
+    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+      val = val.slice(1, -1);
+    }
+    if (val === "true" || val === "false") { data[key] = val === "true"; continue; }
+    if (/^-?\d+(\.\d+)?$/.test(val)) { data[key] = Number(val); continue; }
+    data[key] = val;
+  }
+  return { data, content: content ?? "" };
 }
 
 export type BlogFrontmatter = {
@@ -55,7 +84,7 @@ export type ProjectFrontmatter = {
 };
 
 function parseMarkdown<T>(raw: string, slug: string) {
-  const { data, content } = matter(raw);
+  const { data, content } = parseFrontmatter(raw);
   return { data: data as T, content, slug };
 }
 
