@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { useEffect, useState } from "react";
 import Layout from "@/components/site/Layout";
 import portrait from "@/assets/portrait.jpg";
 import {
@@ -9,7 +10,14 @@ import {
   allGallery,
   formatDate,
 } from "@/lib/content";
-import { Heart, Bookmark, Grid3x3, BookHeart, Sparkles } from "lucide-react";
+import {
+  Heart,
+  Bookmark,
+  Grid3x3,
+  BookHeart,
+  Sparkles,
+  ChevronDown,
+} from "lucide-react";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -28,6 +36,13 @@ type FeedItem = {
 };
 
 function Index() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 80);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   const stats = [
     { label: "stories", value: allBlogs.length },
     { label: "projects", value: allProjects.length },
@@ -162,20 +177,25 @@ function Index() {
 
           <div className="order-1 md:order-2 relative">
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, rotate: -2 }}
-              animate={{ opacity: 1, scale: 1, rotate: 0 }}
-              transition={{ duration: 0.9, ease: "easeOut" }}
+              initial={{ opacity: 0, scale: 0.85, y: 40, filter: "blur(24px)" }}
+              animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
               className="relative aspect-[4/5] w-full max-w-md ml-auto"
             >
               <div
                 aria-hidden
-                className="absolute -inset-4 rounded-[2rem] blur-2xl opacity-70"
+                className="absolute -inset-4 rounded-[2rem] blur-2xl opacity-70 animate-pulse"
                 style={{
                   background:
                     "conic-gradient(from 120deg, oklch(0.75 0.25 350), oklch(0.85 0.18 320), oklch(0.9 0.14 30), oklch(0.75 0.25 350))",
                 }}
               />
-              <div className="relative h-full w-full overflow-hidden rounded-[2rem] border-4 border-background shadow-[0_30px_80px_-30px_oklch(0.5_0.25_350/0.5)]">
+              <motion.div
+                initial={{ clipPath: "inset(100% 0 0 0)" }}
+                animate={{ clipPath: "inset(0% 0 0 0)" }}
+                transition={{ duration: 1.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="relative h-full w-full overflow-hidden rounded-[2rem] border-4 border-background shadow-[0_30px_80px_-30px_oklch(0.5_0.25_350/0.5)]"
+              >
                 <img
                   src={portrait}
                   alt="Portrait"
@@ -183,13 +203,35 @@ function Index() {
                   height={1024}
                   className="h-full w-full object-cover"
                 />
-              </div>
+              </motion.div>
               <div className="absolute -bottom-4 -left-4 rounded-full bg-background/90 backdrop-blur px-4 py-2 shadow-lg border border-accent/30 text-xs font-serif italic text-foreground">
                 ♡ made with love
               </div>
             </motion.div>
           </div>
         </div>
+
+        {/* Scroll-down indicator */}
+        <motion.button
+          type="button"
+          onClick={() =>
+            window.scrollTo({ top: window.innerHeight * 0.9, behavior: "smooth" })
+          }
+          aria-label="Scroll down"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: scrolled ? 0 : 1 }}
+          transition={{ duration: 0.4, delay: 1.2 }}
+          className="mx-auto mt-12 flex flex-col items-center gap-2 text-accent hover:text-[oklch(0.55_0.3_350)] transition-colors"
+        >
+          <span className="text-[10px] uppercase tracking-[0.35em]">scroll</span>
+          <motion.span
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
+            className="grid place-items-center h-10 w-10 rounded-full bg-accent/10 border border-accent/40 shadow-lg shadow-accent/20"
+          >
+            <ChevronDown className="h-5 w-5" strokeWidth={2.5} />
+          </motion.span>
+        </motion.button>
       </section>
 
       {/* Highlights */}
