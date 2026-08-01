@@ -2,9 +2,31 @@
   "title": "Atlas — A Personal Reading Journal",
   "slug": "atlas",
   "year": 2023,
+  "tagline": "A private library of the ideas you actually kept.",
+  "role": "Product design & engineering",
+  "duration": "11 months · 2022–2023",
+  "status": "shipped",
+  "team": "Two people, nights and weekends",
+  "category": "Desktop app",
   "summary": "An offline-first reading journal that turns highlights into a private library of ideas. No accounts, no cloud, no rush.",
   "cover": "https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1600&q=80",
   "tech": ["Rust", "Tauri", "SQLite", "Svelte"],
+  "metrics": [
+    { "label": "Active readers", "value": "3.1k" },
+    { "label": "Notes stored", "value": "480k" },
+    { "label": "Cold start", "value": "180ms" },
+    { "label": "App size", "value": "9 MB" }
+  ],
+  "process": [
+    { "title": "The itch", "detail": "Years of highlights scattered across apps that kept shutting down. The brief: outlive the tool." },
+    { "title": "Local-first spike", "detail": "A SQLite schema plus a CRDT experiment settled the question of what sync should feel like." },
+    { "title": "Note density", "detail": "Six layout studies until a page of a thousand highlights still felt calm to read." },
+    { "title": "Quiet launch", "detail": "Shipped to a small forum, no landing page. Word of mouth did the rest." }
+  ],
+  "testimonial": {
+    "quote": "The first reading app that felt like a notebook instead of a subscription.",
+    "author": "An early user"
+  },
   "features": [
     "Local-first storage with encrypted sync",
     "Highlight-to-note conversion with backlinks",

@@ -2,9 +2,30 @@
   "title": "Quiet Signals — A Newsletter Engine",
   "slug": "quiet-signals",
   "year": 2025,
+  "tagline": "Beautiful email without the ceremony.",
+  "role": "Engineering & email design",
+  "duration": "5 months · 2025",
+  "status": "in progress",
+  "team": "Solo",
+  "category": "Publishing tool",
   "summary": "A static newsletter engine for writers who want beautiful email without the ceremony of a full platform. Compose in markdown, send with one command.",
   "cover": "https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=1600&q=80",
   "tech": ["TypeScript", "Deno", "MJML", "Postmark"],
+  "metrics": [
+    { "label": "Issues sent", "value": "1.2k" },
+    { "label": "Deliverability", "value": "99.2%" },
+    { "label": "Setup time", "value": "4 min" },
+    { "label": "Monthly cost", "value": "$0" }
+  ],
+  "process": [
+    { "title": "Constraints first", "detail": "No dashboard, no database — the subscriber list stays a CSV in your repo." },
+    { "title": "Render pipeline", "detail": "Markdown to MJML to bulletproof HTML, tested against a matrix of stubborn clients." },
+    { "title": "Archive as a site", "detail": "Every send writes a static page, so the newsletter doubles as a small publication." }
+  ],
+  "testimonial": {
+    "quote": "I write, I run one command, and it looks like I hired a designer.",
+    "author": "A weekly newsletter writer"
+  },
   "features": [
     "Markdown-first composition with live preview",
     "Automatic archive site generation",
