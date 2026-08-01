@@ -6,10 +6,10 @@ import { allTimeline, formatDate } from "@/lib/content";
 export const Route = createFileRoute("/timeline")({
   head: () => ({
     meta: [
-      { title: "Timeline — Atelier" },
-      { name: "description", content: "A quiet chronology — projects shipped, essays written, roads taken." },
-      { property: "og:title", content: "Timeline — Atelier" },
-      { property: "og:description", content: "A quiet chronology of a life in progress." },
+      { title: "Timeline — Swapnil" },
+      { name: "description", content: "From B.Tech to production — projects shipped, milestones hit, and the journey so far." },
+      { property: "og:title", content: "Timeline — Swapnil" },
+      { property: "og:description", content: "From B.Tech to production — the journey so far." },
     ],
   }),
   component: Timeline,

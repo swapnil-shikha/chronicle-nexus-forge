@@ -1,26 +1,38 @@
 [
   {
-    "title": "Speaker — Regional Design Week",
-    "date": "2025-09-14",
-    "category": "Talk",
-    "description": "Gave a keynote on the craft of long-form product writing to an audience of 400."
-  },
-  {
-    "title": "Published in a Print Anthology",
-    "date": "2024-11-02",
-    "category": "Writing",
-    "description": "Essay 'On Slow Software' selected for a limited-run print anthology of essays on technology and attention."
-  },
-  {
-    "title": "Open-source milestone — 5,000 stars",
-    "date": "2024-06-20",
+    "title": "🏫 Built & Deployed Vidya ERP for 5+ Real Institutes",
+    "date": "2024-06-01",
     "category": "Engineering",
-    "description": "A weekend project on typographic tooling crossed 5,000 stars and now ships in three publishing tools."
+    "description": "Built a full institute management system solo — Node.js, Firebase, AWS EC2. 5+ real institutes and schools in Nepal run their day-to-day on it. Not a demo project."
   },
   {
-    "title": "Grant recipient — Independent Research",
-    "date": "2023-03-08",
-    "category": "Research",
-    "description": "Received a modest independent grant to study how attention shapes reading online."
+    "title": "📱 Shipped OHO Rooms on Google Play Store",
+    "date": "2025-04-15",
+    "category": "Engineering",
+    "description": "A property rental marketplace app built during my Sofixs Nepal internship — React Native, Expo Router, Firebase. Live on the Google Play Store. Owned the Renter dashboard end-to-end."
+  },
+  {
+    "title": "🎓 CGPA ~9.39 in B.Tech CSE",
+    "date": "2026-05-01",
+    "category": "Academics",
+    "description": "Maintaining a CGPA of ~9.39 at JIET Jodhpur while building production software and interning. The coursework matters less than the projects — but the GPA didn't hurt."
+  },
+  {
+    "title": "🏃 Won a 400m Race",
+    "date": "2024-02-10",
+    "category": "Athletics",
+    "description": "Won a 400m race — the kind of effort that teaches you the same thing engineering does: show up, execute under pressure, don't wait for perfect conditions."
+  },
+  {
+    "title": "🎤 PR Team Lead — College Tech Fest, JIET Jodhpur",
+    "date": "2024-09-15",
+    "category": "Leadership",
+    "description": "Led public relations for the college tech fest at JIET Jodhpur. Coordinated outreach, managed communications, and ensured smooth execution under tight deadlines."
+  },
+  {
+    "title": "🤖 Shipped MoodLift — AI-Powered Wellness Platform",
+    "date": "2025-08-01",
+    "category": "Engineering",
+    "description": "An AI-powered mental wellness platform live at moodlift.site. Built with teammate Sumit Kumar. Owned DevOps and frontend deployment — CI/CD, monitoring, and infrastructure."
   }
 ]

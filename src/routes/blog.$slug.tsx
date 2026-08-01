@@ -13,12 +13,12 @@ export const Route = createFileRoute("/blog/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Unavailable — Atelier" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Unavailable — Swapnil" }, { name: "robots", content: "noindex" }] };
     }
     const { post } = loaderData;
     return {
       meta: [
-        { title: `${post.title} — Atelier` },
+        { title: `${post.title} — Swapnil` },
         { name: "description", content: post.excerpt },
         { property: "og:title", content: post.title },
         { property: "og:description", content: post.excerpt },

@@ -6,10 +6,10 @@ import { allAchievements, formatDate } from "@/lib/content";
 export const Route = createFileRoute("/achievements")({
   head: () => ({
     meta: [
-      { title: "Milestones — Atelier" },
-      { name: "description", content: "Talks given, essays published, projects that quietly grew." },
-      { property: "og:title", content: "Milestones — Atelier" },
-      { property: "og:description", content: "Talks given, essays published, projects that grew." },
+      { title: "Achievements — Swapnil" },
+      { name: "description", content: "Production systems deployed, apps shipped, races won, and a strong GPA to back it up." },
+      { property: "og:title", content: "Achievements — Swapnil" },
+      { property: "og:description", content: "Production systems deployed, apps shipped, and real milestones." },
     ],
   }),
   component: Achievements,

@@ -10,7 +10,7 @@ export const Route = createFileRoute("/notes/$slug")({
     return { note };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Unavailable — Atelier" }, { name: "robots", content: "noindex" }] };
+    if (!loaderData) return { meta: [{ title: "Unavailable — Swapnil" }, { name: "robots", content: "noindex" }] };
     const { note } = loaderData;
     return {
       meta: [

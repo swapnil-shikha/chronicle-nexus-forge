@@ -6,10 +6,10 @@ import { allNotes, formatDate } from "@/lib/content";
 export const Route = createFileRoute("/notes")({
   head: () => ({
     meta: [
-      { title: "Field notes — Atelier" },
-      { name: "description", content: "Short notes, kept in plain text. Ideas caught before they get away." },
-      { property: "og:title", content: "Field notes — Atelier" },
-      { property: "og:description", content: "Short notes, kept in plain text." },
+      { title: "Personal Diaries — Swapnil" },
+      { name: "description", content: "What I'm building, what broke, and what I'm reading in between." },
+      { property: "og:title", content: "Personal Diaries — Swapnil" },
+      { property: "og:description", content: "What I'm building, what broke, and what I'm reading in between." },
     ],
   }),
   component: NotesIndex,

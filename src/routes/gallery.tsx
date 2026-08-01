@@ -8,10 +8,10 @@ import { X, ChevronLeft, ChevronRight } from "lucide-react";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery — Atelier" },
-      { name: "description", content: "A slow accumulation of photographs — light, weather, and things that stayed still long enough." },
-      { property: "og:title", content: "Gallery — Atelier" },
-      { property: "og:description", content: "Photographs — light, weather, and quiet things." },
+      { title: "Gallery — Swapnil" },
+      { name: "description", content: "Photos and screenshots from projects, events, and life." },
+      { property: "og:title", content: "Gallery — Swapnil" },
+      { property: "og:description", content: "Photos and screenshots." },
     ],
   }),
   component: Gallery,

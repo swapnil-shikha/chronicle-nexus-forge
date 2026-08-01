@@ -6,10 +6,10 @@ import { allProjects } from "@/lib/content";
 export const Route = createFileRoute("/projects")({
   head: () => ({
     meta: [
-      { title: "Projects — Atelier" },
-      { name: "description", content: "Selected work — tools, toolkits, and long-running experiments." },
-      { property: "og:title", content: "Projects — Atelier" },
-      { property: "og:description", content: "Selected work — tools, toolkits, and long-running experiments." },
+      { title: "Projects — Swapnil" },
+      { name: "description", content: "Production systems, mobile apps, and DevOps infrastructure — things I've built that real people use." },
+      { property: "og:title", content: "Projects — Swapnil" },
+      { property: "og:description", content: "Production systems, mobile apps, and DevOps infrastructure." },
     ],
   }),
   component: ProjectsIndex,
@@ -22,7 +22,7 @@ function ProjectsIndex() {
         <p className="text-[11px] uppercase tracking-[0.35em] text-accent mb-4">The Workbench</p>
         <h1 className="font-serif text-5xl md:text-6xl leading-tight">Projects</h1>
         <p className="mt-6 max-w-2xl text-lg text-muted-foreground font-serif">
-          Things I have built, most of them in the small hours. A few of them got out into the world.
+          Things I've built — backend systems, mobile apps, and DevOps infrastructure. Not portfolio toys: real users, real uptime requirements, real consequences for bugs.
         </p>
       </section>
       <section className="max-w-5xl mx-auto px-6 pb-24 space-y-16">

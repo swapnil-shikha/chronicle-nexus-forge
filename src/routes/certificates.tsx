@@ -5,9 +5,9 @@ import { allCertificates, formatDate } from "@/lib/content";
 export const Route = createFileRoute("/certificates")({
   head: () => ({
     meta: [
-      { title: "Certificates — Atelier" },
-      { name: "description", content: "Certificates, credentials, and other pieces of paper." },
-      { property: "og:title", content: "Certificates — Atelier" },
+      { title: "Certificates — Swapnil" },
+      { name: "description", content: "Certificates, credentials, and verifiable skills." },
+      { property: "og:title", content: "Certificates — Swapnil" },
       { property: "og:description", content: "Certificates and credentials." },
     ],
   }),

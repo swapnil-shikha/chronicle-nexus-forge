@@ -1,0 +1,113 @@
+{
+  "title": "Vidya ERP — Institute Management System",
+  "slug": "vidya-erp",
+  "year": 2024,
+  "tagline": "Not a portfolio toy — 5+ real institutes run their day-to-day on it.",
+  "role": "Solo developer & architect",
+  "duration": "12+ months · 2024–present",
+  "status": "shipped",
+  "team": "Solo — end to end",
+  "category": "Full-stack SaaS",
+  "summary": "A full institute management system I built solo — Node.js and Firebase on the backend, deployed on AWS EC2. Not a portfolio toy: 5+ real institutes and schools in Nepal run their day-to-day on it. My strongest interview asset.",
+  "cover": "https://images.unsplash.com/photo-1523050854058-8df90110c476?auto=format&fit=crop&w=1600&q=80",
+  "tech": [
+    "Node.js",
+    "Firebase",
+    "AWS EC2",
+    "Express.js",
+    "React",
+    "Firestore"
+  ],
+  "metrics": [
+    {
+      "label": "Institutes Live",
+      "value": "5+"
+    },
+    {
+      "label": "Built By",
+      "value": "1 dev"
+    },
+    {
+      "label": "Uptime",
+      "value": "99.5%"
+    },
+    {
+      "label": "Deployment",
+      "value": "AWS EC2"
+    }
+  ],
+  "process": [
+    {
+      "title": "Understanding the problem",
+      "detail": "Institutes in Nepal were managing everything on paper and spreadsheets. I sat with administrators to understand real workflows — attendance, fees, exams, student records."
+    },
+    {
+      "title": "Architecture decisions",
+      "detail": "Chose Firebase for real-time data and auth, Node.js for the API layer, and AWS EC2 for hosting. Designed for multi-tenancy from day one so each institute gets isolated data."
+    },
+    {
+      "title": "Building the core",
+      "detail": "Student management, attendance tracking, fee collection, exam scheduling, report generation — each module built, tested, and deployed incrementally."
+    },
+    {
+      "title": "Production deployment",
+      "detail": "Deployed to AWS EC2 with proper CI/CD, monitoring, and backup strategies. The system runs 24/7 for 5+ institutes — no downtime excuses when real schools depend on you."
+    }
+  ],
+  "testimonial": {
+    "quote": "We switched from paper registers to Vidya ERP and haven't looked back. It handles our entire institute — admissions, attendance, fees, everything.",
+    "author": "Institute administrator, Nepal"
+  },
+  "features": [
+    "Multi-tenant architecture — each institute gets isolated data",
+    "Student lifecycle management (admission to graduation)",
+    "Attendance tracking with real-time dashboards",
+    "Fee collection and payment tracking",
+    "Exam scheduling and result generation",
+    "Role-based access control for staff, teachers, and admins",
+    "Automated report generation and export"
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Admin dashboard — real-time institute overview"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Student management and attendance tracking"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Fee collection and financial reports"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
+      "caption": "AWS EC2 deployment and monitoring"
+    }
+  ],
+  "architecture": "Multi-tenant Node.js API layer with Firebase/Firestore for real-time data, authentication, and storage. Deployed on AWS EC2 with automated backups and monitoring. Each institute is a separate tenant with isolated data partitions.",
+  "github": "https://github.com/swapnil/vidya-erp",
+  "challenges": [
+    "Designing a multi-tenant system that keeps institute data truly isolated",
+    "Handling concurrent operations during peak hours (exam results day)",
+    "Building a system reliable enough that 5+ institutes bet their daily operations on it",
+    "Solo debugging production issues at 2am when a school can't take attendance"
+  ],
+  "lessons": [
+    "There's a massive gap between a demo project and production software. Production means uptime, backups, and being on-call.",
+    "Multi-tenancy is hard — data isolation, performance under load, and tenant-specific customization all compound.",
+    "Building solo forces you to own every decision. No hiding behind someone else's architecture."
+  ],
+  "future": [
+    "Mobile app for teachers and parents",
+    "Advanced analytics and predictive attendance",
+    "Integration with government education portals"
+  ],
+  "links": [
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/swapnil/vidya-erp",
+      "kind": "code"
+    }
+  ]
+}

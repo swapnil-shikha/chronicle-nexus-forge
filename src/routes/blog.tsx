@@ -7,10 +7,10 @@ import { allBlogs, formatDate } from "@/lib/content";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Essays — Atelier" },
-      { name: "description", content: "Long-form essays on craft, attention, software, and the quiet web." },
-      { property: "og:title", content: "Essays — Atelier" },
-      { property: "og:description", content: "Long-form essays on craft, attention, software, and the quiet web." },
+      { title: "Stories — Swapnil" },
+      { name: "description", content: "Engineering stories — production bugs, system design decisions, and lessons learned the hard way." },
+      { property: "og:title", content: "Stories — Swapnil" },
+      { property: "og:description", content: "Engineering stories from production." },
     ],
   }),
   component: BlogIndex,

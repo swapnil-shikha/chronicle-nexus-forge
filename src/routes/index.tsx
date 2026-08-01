@@ -17,11 +17,15 @@ import {
   BookHeart,
   Sparkles,
   ChevronDown,
+  Code2,
+  Rocket,
 } from "lucide-react";
 
-export const Route = createFileRoute("/")({
-  component: Index,
-});
+export const Route = createFileRoute("/")(
+  {
+    component: Index,
+  },
+);
 
 type FeedItem = {
   key: string;
@@ -44,9 +48,9 @@ function Index() {
   }, []);
 
   const stats = [
-    { label: "stories", value: allBlogs.length },
-    { label: "projects", value: allProjects.length },
-    { label: "diaries", value: allNotes.length },
+    { label: "Projects", value: "3" },
+    { label: "Institutes on Vidya ERP", value: "5+" },
+    { label: "App on Play Store", value: "1" },
   ];
 
   const feed: FeedItem[] = [
@@ -86,23 +90,23 @@ function Index() {
   ];
 
   const highlights = [
+    { label: "projects", to: "/projects", emoji: "🚀" },
+    { label: "stories", to: "/blog", emoji: "📝" },
     { label: "diary", to: "/notes", emoji: "📔" },
-    { label: "projects", to: "/projects", emoji: "✿" },
-    { label: "stories", to: "/blog", emoji: "☾" },
-    { label: "books", to: "/library", emoji: "✎" },
-    { label: "moments", to: "/gallery", emoji: "❀" },
-    { label: "since '24", to: "/timeline", emoji: "✧" },
-    { label: "about me", to: "/about", emoji: "♡" },
+    { label: "books", to: "/library", emoji: "📚" },
+    { label: "timeline", to: "/timeline", emoji: "⏳" },
+    { label: "achievements", to: "/achievements", emoji: "🏆" },
+    { label: "about me", to: "/about", emoji: "👤" },
   ] as const;
 
   return (
     <Layout>
       <div
         aria-hidden
-        className="pointer-events-none fixed inset-0 -z-10 opacity-80"
+        className="pointer-events-none fixed inset-0 -z-10 opacity-40 transition-colors duration-300"
         style={{
           background:
-            "radial-gradient(1200px 600px at 85% -10%, oklch(0.88 0.15 350 / 0.7), transparent 60%), radial-gradient(900px 500px at -10% 30%, oklch(0.92 0.09 340 / 0.6), transparent 60%), linear-gradient(180deg, oklch(0.985 0.012 350), oklch(0.97 0.03 345))",
+            "radial-gradient(1200px 600px at 85% -10%, var(--accent), transparent 70%), radial-gradient(900px 500px at -10% 30%, var(--muted), transparent 70%), linear-gradient(180deg, var(--background), var(--background))",
         }}
       />
 
@@ -115,15 +119,15 @@ function Index() {
               animate={{ opacity: 1, y: 0 }}
               className="text-[11px] uppercase tracking-[0.35em] text-accent mb-4 flex items-center gap-2"
             >
-              <Sparkles className="h-3 w-3" /> soft launch · girl on the internet
+              <Sparkles className="h-3 w-3" /> full-stack · mobile · devops
             </motion.p>
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="font-serif italic text-5xl md:text-6xl lg:text-7xl leading-[1] text-foreground"
+              className="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1] text-foreground font-bold"
             >
-              hi, i'm <span className="text-accent">Atelier</span> ♡
+              hi, i'm <span className="text-accent">Swapnil</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 10 }}
@@ -131,9 +135,8 @@ function Index() {
               transition={{ delay: 0.2 }}
               className="mt-6 max-w-md text-lg text-muted-foreground font-serif"
             >
-              a soft little corner of the internet — where i collect stories,
-              build tiny projects, and keep a diary in public. mostly pink.
-              always slow.
+              Full-stack & mobile developer. I build backend systems that run in
+              production, not just in demos. Currently interning at Sofixs Nepal.
             </motion.p>
 
             <motion.div
@@ -144,7 +147,7 @@ function Index() {
             >
               {stats.map((s) => (
                 <div key={s.label} className="text-left">
-                  <div className="font-serif text-3xl text-foreground">
+                  <div className="font-serif text-3xl text-foreground font-bold">
                     {s.value}
                   </div>
                   <div className="text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
@@ -161,16 +164,16 @@ function Index() {
               className="mt-8 flex flex-wrap gap-3"
             >
               <Link
-                to="/blog"
+                to="/projects"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-accent text-accent-foreground text-sm font-medium hover:opacity-90 transition-opacity shadow-lg shadow-accent/30"
               >
-                <Heart className="h-4 w-4" /> Read stories
+                <Rocket className="h-4 w-4" /> View Projects
               </Link>
               <Link
-                to="/notes"
+                to="/blog"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-accent/40 bg-background/60 backdrop-blur text-sm text-foreground hover:bg-accent/10 transition-colors"
               >
-                <BookHeart className="h-4 w-4" /> Peek my diary
+                <Code2 className="h-4 w-4" /> Read Stories
               </Link>
             </motion.div>
           </div>
@@ -187,25 +190,25 @@ function Index() {
                 className="absolute -inset-4 rounded-[2rem] blur-2xl opacity-70 animate-pulse"
                 style={{
                   background:
-                    "conic-gradient(from 120deg, oklch(0.75 0.25 350), oklch(0.85 0.18 320), oklch(0.9 0.14 30), oklch(0.75 0.25 350))",
+                    "conic-gradient(from 120deg, oklch(0.5 0.15 195), oklch(0.45 0.12 260), oklch(0.55 0.1 180), oklch(0.5 0.15 195))",
                 }}
               />
               <motion.div
                 initial={{ clipPath: "inset(100% 0 0 0)" }}
                 animate={{ clipPath: "inset(0% 0 0 0)" }}
                 transition={{ duration: 1.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="relative h-full w-full overflow-hidden rounded-[2rem] border-4 border-background shadow-[0_30px_80px_-30px_oklch(0.5_0.25_350/0.5)]"
+                className="relative h-full w-full overflow-hidden rounded-[2rem] border-4 border-background shadow-[0_30px_80px_-30px_oklch(0.4_0.15_195/0.5)]"
               >
                 <img
                   src={portrait}
-                  alt="Portrait"
+                  alt="Swapnil"
                   width={768}
                   height={1024}
                   className="h-full w-full object-cover"
                 />
               </motion.div>
-              <div className="absolute -bottom-4 -left-4 rounded-full bg-background/90 backdrop-blur px-4 py-2 shadow-lg border border-accent/30 text-xs font-serif italic text-foreground">
-                ♡ made with love
+              <div className="absolute -bottom-4 -left-4 rounded-full bg-background/90 backdrop-blur px-4 py-2 shadow-lg border border-accent/30 text-xs font-serif text-foreground">
+                ⚡ built for production
               </div>
             </motion.div>
           </div>
@@ -221,7 +224,7 @@ function Index() {
           initial={{ opacity: 0 }}
           animate={{ opacity: scrolled ? 0 : 1 }}
           transition={{ duration: 0.4, delay: 1.2 }}
-          className="mx-auto mt-12 flex flex-col items-center gap-2 text-accent hover:text-[oklch(0.55_0.3_350)] transition-colors"
+          className="mx-auto mt-12 flex flex-col items-center gap-2 text-accent hover:text-[oklch(0.8_0.18_195)] transition-colors"
         >
           <span className="text-[10px] uppercase tracking-[0.35em]">scroll</span>
           <motion.span
@@ -247,7 +250,7 @@ function Index() {
                 className="h-20 w-20 rounded-full p-[3px]"
                 style={{
                   background:
-                    "conic-gradient(from 0deg, oklch(0.7 0.28 350), oklch(0.85 0.18 320), oklch(0.75 0.25 30), oklch(0.7 0.28 350))",
+                    "conic-gradient(from 0deg, oklch(0.55 0.15 195), oklch(0.45 0.12 260), oklch(0.5 0.1 180), oklch(0.55 0.15 195))",
                 }}
               >
                 <div className="h-full w-full rounded-full bg-background grid place-items-center text-2xl group-hover:scale-105 transition-transform">
@@ -315,13 +318,13 @@ function Index() {
                     style={{
                       background:
                         item.kind === "diary"
-                          ? "linear-gradient(135deg, oklch(0.92 0.08 350), oklch(0.88 0.12 320))"
+                          ? "linear-gradient(135deg, oklch(0.2 0.04 260), oklch(0.18 0.06 200))"
                           : item.kind === "story"
-                            ? "linear-gradient(135deg, oklch(0.94 0.06 30), oklch(0.9 0.1 350))"
-                            : "linear-gradient(135deg, oklch(0.9 0.1 340), oklch(0.85 0.15 350))",
+                            ? "linear-gradient(135deg, oklch(0.22 0.03 250), oklch(0.18 0.05 195))"
+                            : "linear-gradient(135deg, oklch(0.2 0.05 195), oklch(0.16 0.08 210))",
                     }}
                   >
-                    <p className="font-serif italic text-2xl text-center text-foreground/80 line-clamp-4">
+                    <p className="font-serif text-2xl text-center text-foreground/80 line-clamp-4 font-bold">
                       {item.title}
                     </p>
                   </div>

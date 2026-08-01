@@ -8,10 +8,10 @@ import { Star, X } from "lucide-react";
 export const Route = createFileRoute("/library")({
   head: () => ({
     meta: [
-      { title: "The Library — Atelier" },
-      { name: "description", content: "A private library, kept in public. Notes, quotes, and takeaways from the books that shaped me." },
-      { property: "og:title", content: "The Library — Atelier" },
-      { property: "og:description", content: "A private library, kept in public." },
+      { title: "Library — Swapnil" },
+      { name: "description", content: "Books I'm reading and have read — notes, takeaways, and the quotes that stuck." },
+      { property: "og:title", content: "Library — Swapnil" },
+      { property: "og:description", content: "Books I'm reading and have read." },
     ],
   }),
   component: Library,

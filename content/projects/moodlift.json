@@ -1,0 +1,109 @@
+{
+  "title": "MoodLift — AI-Powered Wellness Platform",
+  "slug": "moodlift",
+  "year": 2025,
+  "tagline": "AI meets mental wellness — live at moodlift.site.",
+  "role": "DevOps & Frontend Deployment",
+  "duration": "3 months · 2025",
+  "status": "shipped",
+  "team": "Built with Sumit Kumar",
+  "category": "Web platform",
+  "summary": "An AI-powered mental wellness platform live at moodlift.site. Built with teammate Sumit Kumar. My role: DevOps and frontend deployment — setting up CI/CD pipelines, managing hosting infrastructure, and ensuring the frontend ships reliably.",
+  "cover": "https://images.unsplash.com/photo-1544027993-37dbfe43562a?auto=format&fit=crop&w=1600&q=80",
+  "tech": [
+    "React",
+    "Node.js",
+    "AI/ML APIs",
+    "CI/CD",
+    "Vercel",
+    "GitHub Actions"
+  ],
+  "metrics": [
+    {
+      "label": "Status",
+      "value": "Live"
+    },
+    {
+      "label": "Team Size",
+      "value": "2"
+    },
+    {
+      "label": "My Role",
+      "value": "DevOps"
+    },
+    {
+      "label": "Deployment",
+      "value": "Automated"
+    }
+  ],
+  "process": [
+    {
+      "title": "Team formation",
+      "detail": "Paired up with Sumit Kumar — he focused on the AI/ML integration and core logic, while I took ownership of DevOps, deployment, and frontend infrastructure."
+    },
+    {
+      "title": "Infrastructure setup",
+      "detail": "Set up the deployment pipeline: GitHub Actions for CI/CD, automated testing, preview deployments for PRs, and production deployments to Vercel."
+    },
+    {
+      "title": "Frontend deployment",
+      "detail": "Managed the frontend build process, environment configuration, domain setup (moodlift.site), SSL, and performance optimization."
+    },
+    {
+      "title": "Monitoring & reliability",
+      "detail": "Set up error tracking, uptime monitoring, and deployment rollback procedures. When the AI API has issues, the platform degrades gracefully."
+    }
+  ],
+  "features": [
+    "AI-powered mood analysis and personalized recommendations",
+    "Automated CI/CD pipeline with GitHub Actions",
+    "Preview deployments for every pull request",
+    "Production deployment with zero-downtime updates",
+    "Domain management and SSL configuration",
+    "Error tracking and uptime monitoring"
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1516302752625-fcc3c50ae61f?auto=format&fit=crop&w=1600&q=80",
+      "caption": "MoodLift landing page — clean and welcoming"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80",
+      "caption": "CI/CD pipeline and deployment workflow"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Monitoring dashboard and error tracking"
+    }
+  ],
+  "architecture": "React frontend deployed on Vercel with automated CI/CD via GitHub Actions. Node.js backend integrating AI/ML APIs for mood analysis. Environment-based configuration for staging and production. Preview deployments for PR review workflow.",
+  "live": "https://moodlift.site",
+  "github": "https://github.com/swapnil/moodlift",
+  "challenges": [
+    "Setting up reliable CI/CD for a project with AI API dependencies",
+    "Managing environment secrets across staging and production",
+    "Ensuring graceful degradation when external AI APIs are slow or down"
+  ],
+  "lessons": [
+    "DevOps is the invisible work that makes everything else possible. Nobody notices the pipeline — until it breaks.",
+    "Working in a two-person team means clear ownership. My side shipped if and only if the infra was solid.",
+    "Preview deployments changed how we reviewed PRs — seeing the actual UI made reviews 10x better."
+  ],
+  "future": [
+    "Mobile app companion",
+    "Advanced AI models for better recommendations",
+    "User analytics dashboard"
+  ],
+  "links": [
+    {
+      "label": "Live at moodlift.site",
+      "url": "https://moodlift.site",
+      "kind": "live"
+    },
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/swapnil/moodlift",
+      "kind": "code"
+    }
+  ]
+}

@@ -128,12 +128,12 @@ export const Route = createFileRoute("/projects/$slug")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Unavailable — Atelier" }, { name: "robots", content: "noindex" }] };
+      return { meta: [{ title: "Unavailable — Swapnil" }, { name: "robots", content: "noindex" }] };
     }
     const { project } = loaderData;
     return {
       meta: [
-        { title: `${project.title} — Atelier` },
+        { title: `${project.title} — Swapnil` },
         { name: "description", content: project.summary },
         { property: "og:title", content: project.title },
         { property: "og:description", content: project.summary },

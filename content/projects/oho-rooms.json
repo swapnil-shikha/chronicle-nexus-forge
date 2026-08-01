@@ -1,0 +1,119 @@
+{
+  "title": "OHO Rooms — Property Rental Marketplace",
+  "slug": "oho-rooms",
+  "year": 2025,
+  "tagline": "A real app on the Play Store, not a tutorial project.",
+  "role": "Full Stack & Mobile App Developer",
+  "duration": "6+ months · 2025–present",
+  "status": "shipped",
+  "team": "Sofixs Nepal internship team",
+  "category": "Mobile app",
+  "summary": "A property rental marketplace app built during my Sofixs Nepal internship — React Native, Expo Router, Firebase. Live on the Google Play Store. I owned the Renter dashboard end-to-end and worked across the Super Admin panel, push notifications, booking flow, and property listings.",
+  "cover": "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1600&q=80",
+  "tech": [
+    "React Native",
+    "Expo Router",
+    "Firebase",
+    "Cloud Functions",
+    "FCM",
+    "TypeScript"
+  ],
+  "metrics": [
+    {
+      "label": "Platform",
+      "value": "Play Store"
+    },
+    {
+      "label": "Modules Owned",
+      "value": "5+"
+    },
+    {
+      "label": "Built With",
+      "value": "React Native"
+    },
+    {
+      "label": "Backend",
+      "value": "Firebase"
+    }
+  ],
+  "process": [
+    {
+      "title": "Understanding the domain",
+      "detail": "Property rental in Nepal has specific workflows — owner onboarding, KYC verification, renter search, booking, and payments. I mapped each flow before writing a line of code."
+    },
+    {
+      "title": "Renter dashboard",
+      "detail": "I owned the entire Renter-facing experience: property search and filters, detailed listings, booking flow, saved properties, and booking history."
+    },
+    {
+      "title": "Super Admin panel",
+      "detail": "Built the admin-side: user management, property approval workflows, KYC verification, analytics dashboards, and content moderation."
+    },
+    {
+      "title": "Push notifications & real-time",
+      "detail": "Implemented FCM push notifications for booking confirmations, status updates, and promotional alerts. Push notifications are harder than they look — that became a whole blog post."
+    }
+  ],
+  "testimonial": {
+    "quote": "The renter dashboard Swapnil built feels smooth and handles edge cases well. It's production-quality work from an intern — that's rare.",
+    "author": "Sofixs Nepal team lead"
+  },
+  "features": [
+    "Renter dashboard with property search, filters, and booking",
+    "Super Admin panel for property approval and user management",
+    "KYC verification workflow for property owners",
+    "FCM push notifications for booking updates and alerts",
+    "Property listings with photos, maps, and amenity details",
+    "Booking flow with date selection and payment tracking",
+    "Real-time property availability updates"
+  ],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Property listings with search and filters"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Property detail view with amenities and booking"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Super Admin dashboard — user and property management"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Push notification system and alerts"
+    }
+  ],
+  "architecture": "React Native frontend with Expo Router for navigation. Firebase for auth, Firestore for real-time data, Cloud Functions for server-side logic, FCM for push notifications. The app follows a modular architecture with separate flows for renters, owners, and super admins.",
+  "github": "https://github.com/swapnil/oho-rooms",
+  "live": "https://play.google.com/store/apps/details?id=com.ohorooms",
+  "challenges": [
+    "Solving a KYC race condition that taught me more about concurrency than any course",
+    "Making push notifications reliable across Android versions and OEM skins",
+    "Building a booking flow that handles conflicts when two renters book the same property",
+    "Managing state across a complex multi-role app (Renter, Owner, Super Admin)"
+  ],
+  "lessons": [
+    "Push notifications are genuinely harder than they look. Every Android OEM breaks them differently.",
+    "Race conditions in production teach you concurrency faster than any textbook.",
+    "Owning a module end-to-end as an intern builds a different kind of confidence than guided work."
+  ],
+  "future": [
+    "iOS release",
+    "In-app chat between renters and owners",
+    "AI-powered property recommendations"
+  ],
+  "links": [
+    {
+      "label": "Google Play Store",
+      "url": "https://play.google.com/store/apps/details?id=com.ohorooms",
+      "kind": "live"
+    },
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/swapnil/oho-rooms",
+      "kind": "code"
+    }
+  ]
+}

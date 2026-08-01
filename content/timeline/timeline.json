@@ -1,44 +1,58 @@
 [
   {
     "year": "2026",
-    "date": "2026-05-01",
-    "title": "Began the Atelier",
-    "description": "Started this quiet corner of the internet — long-form writing, built things, books, weather.",
-    "type": "milestone"
+    "date": "2026-06-01",
+    "title": "Final-year B.Tech CSE at JIET Jodhpur",
+    "description": "Entering final year with CGPA ~9.39, currently interning at Sofixs Nepal as a Full Stack & Mobile App Developer.",
+    "type": "study"
   },
   {
     "year": "2025",
-    "date": "2025-09-14",
-    "title": "Keynote at Regional Design Week",
-    "description": "Spoke on the craft of long-form product writing.",
+    "date": "2025-08-01",
+    "title": "Shipped MoodLift to production",
+    "description": "AI-powered mental wellness platform live at moodlift.site. Built with Sumit Kumar — I handled DevOps and frontend deployment.",
+    "type": "project"
+  },
+  {
+    "year": "2025",
+    "date": "2025-04-15",
+    "title": "OHO Rooms launched on Google Play Store",
+    "description": "Property rental marketplace app shipped to production. Built with React Native, Expo Router, and Firebase during my Sofixs Nepal internship.",
+    "type": "project"
+  },
+  {
+    "year": "2025",
+    "date": "2025-01-10",
+    "title": "Started internship at Sofixs Nepal",
+    "description": "Joined as a Full Stack & Mobile App Developer — working across React Native, Firebase, Node.js, and AWS.",
+    "type": "work"
+  },
+  {
+    "year": "2024",
+    "date": "2024-09-15",
+    "title": "PR Team Lead — College Tech Fest, JIET Jodhpur",
+    "description": "Led the public relations team for the college tech fest. Managed outreach, communications, and event coordination.",
     "type": "milestone"
   },
   {
     "year": "2024",
-    "date": "2024-06-20",
-    "title": "Shipped Kern — a typographic toolkit",
-    "description": "A weekend project that grew into a tool used inside three publishing suites.",
+    "date": "2024-06-01",
+    "title": "Vidya ERP deployed to 5+ institutes",
+    "description": "Solo-built institute management system running in production across 5+ real institutes and schools in Nepal. Node.js, Firebase, AWS EC2.",
     "type": "project"
   },
   {
-    "year": "2023",
-    "date": "2023-03-08",
-    "title": "Independent research grant",
-    "description": "Began a year of studying how attention shapes reading online.",
-    "type": "study"
-  },
-  {
-    "year": "2021",
-    "date": "2021-04-10",
-    "title": "Left a big company for independent work",
-    "description": "Traded a corner office for a corner desk, and haven't looked back.",
+    "year": "2024",
+    "date": "2024-02-10",
+    "title": "Won 400m race",
+    "description": "Show up, execute under pressure, don't wait for perfect conditions. Sports and engineering teach the same lesson.",
     "type": "life"
   },
   {
-    "year": "2018",
-    "date": "2018-09-01",
-    "title": "First real system in production",
-    "description": "The invoice pipeline that taught me more about correctness than any textbook.",
-    "type": "work"
+    "year": "2022",
+    "date": "2022-08-01",
+    "title": "Started B.Tech CSE at JIET Jodhpur",
+    "description": "Began the computer science journey. The degree gave me structure — the projects gave me everything else.",
+    "type": "study"
   }
 ]
