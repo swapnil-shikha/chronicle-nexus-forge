@@ -95,7 +95,7 @@ function ProjectPage() {
       {p.metrics && p.metrics.length > 0 ? (
         <section className="max-w-5xl mx-auto px-6 mb-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border rounded-2xl overflow-hidden">
-            {p.metrics.map((m) => (
+            {p.metrics.map((m: { label: string; value: string }) => (
               <div key={m.label} className="bg-card px-6 py-8 text-center">
                 <p className="font-serif text-4xl text-accent">{m.value}</p>
                 <p className="mt-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{m.label}</p>
@@ -152,7 +152,7 @@ function ProjectPage() {
             <div>
               <h2 className="font-serif text-2xl mb-6">How it came together</h2>
               <ol className="relative border-l border-border pl-8 space-y-8">
-                {p.process.map((step, i) => (
+                {p.process.map((step: { title: string; detail: string }, i: number) => (
                   <li key={step.title} className="relative">
                     <span className="absolute -left-[41px] flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">{i + 1}</span>
                     <h3 className="font-serif text-xl">{step.title}</h3>
