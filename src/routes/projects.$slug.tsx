@@ -1,7 +1,124 @@
+import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import Layout from "@/components/site/Layout";
-import { getProject } from "@/lib/content";
-import { motion } from "framer-motion";
+import { getProject, type ProjectLink, type ProjectScreenshot } from "@/lib/content";
+import { AnimatePresence, motion } from "framer-motion";
+import { X, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+
+function normalizeShots(shots?: (string | ProjectScreenshot)[]): ProjectScreenshot[] {
+  return (shots ?? []).map((s) => (typeof s === "string" ? { src: s } : s));
+}
+
+function Gallery({ shots, title }: { shots: ProjectScreenshot[]; title: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const go = (d: number) =>
+    setOpen((i) => (i === null ? i : (i + d + shots.length) % shots.length));
+  return (
+    <div>
+      <h2 className="font-serif text-2xl mb-6">Gallery</h2>
+      <div className="grid sm:grid-cols-2 gap-4">
+        {shots.map((s, i) => (
+          <motion.button
+            key={s.src}
+            type="button"
+            onClick={() => setOpen(i)}
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.4, delay: (i % 2) * 0.06 }}
+            className={`group relative overflow-hidden rounded-2xl bg-muted text-left ${i % 3 === 0 ? "sm:col-span-2" : ""}`}
+          >
+            <img
+              src={s.src}
+              alt={s.caption ?? `${title} screenshot ${i + 1}`}
+              loading="lazy"
+              className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${i % 3 === 0 ? "aspect-[16/9]" : "aspect-[4/3]"}`}
+            />
+            {s.caption ? (
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 to-transparent px-4 py-3 text-xs text-foreground">
+                {s.caption}
+              </span>
+            ) : null}
+          </motion.button>
+        ))}
+      </div>
+
+      <AnimatePresence>
+        {open !== null ? (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setOpen(null)}
+            className="fixed inset-0 z-50 bg-background/95 backdrop-blur-sm flex items-center justify-center p-6"
+          >
+            <button
+              type="button"
+              aria-label="Close"
+              onClick={() => setOpen(null)}
+              className="absolute top-6 right-6 p-2 rounded-full border border-border hover:bg-muted"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Previous image"
+              onClick={(e) => { e.stopPropagation(); go(-1); }}
+              className="absolute left-4 p-2 rounded-full border border-border hover:bg-muted"
+            >
+              <ChevronLeft className="h-5 w-5" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next image"
+              onClick={(e) => { e.stopPropagation(); go(1); }}
+              className="absolute right-4 p-2 rounded-full border border-border hover:bg-muted"
+            >
+              <ChevronRight className="h-5 w-5" />
+            </button>
+            <motion.figure
+              key={open}
+              initial={{ opacity: 0, scale: 0.97 }}
+              animate={{ opacity: 1, scale: 1 }}
+              onClick={(e) => e.stopPropagation()}
+              className="max-w-4xl w-full"
+            >
+              <img src={shots[open].src} alt={shots[open].caption ?? title} className="w-full rounded-2xl object-contain max-h-[75vh]" />
+              <figcaption className="mt-4 text-center text-sm text-muted-foreground">
+                {shots[open].caption ?? `${open + 1} / ${shots.length}`}
+              </figcaption>
+            </motion.figure>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function LinksBlock({ links }: { links: ProjectLink[] }) {
+  return (
+    <div>
+      <h2 className="font-serif text-2xl mb-6">Links</h2>
+      <div className="grid sm:grid-cols-2 gap-3">
+        {links.map((l) => (
+          <a
+            key={l.url}
+            href={l.url}
+            target="_blank"
+            rel="noreferrer"
+            className="group flex items-center justify-between gap-4 rounded-xl border border-border bg-card px-5 py-4 hover:border-accent hover:bg-secondary/50 transition-colors"
+          >
+            <span>
+              <span className="block text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{l.kind ?? "link"}</span>
+              <span className="block font-serif text-lg">{l.label}</span>
+            </span>
+            <ExternalLink className="h-4 w-4 text-accent shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export const Route = createFileRoute("/projects/$slug")({
   loader: ({ params }) => {
@@ -53,6 +170,14 @@ function ErrorView({ reset }: { error: Error; reset: () => void }) {
 
 function ProjectPage() {
   const { project: p } = Route.useLoaderData();
+  const shots = normalizeShots(p.screenshots);
+  const links: ProjectLink[] =
+    p.links && p.links.length > 0
+      ? p.links
+      : [
+          ...(p.live ? [{ label: "Visit live site", url: p.live, kind: "live" as const }] : []),
+          ...(p.github ? [{ label: "Source on GitHub", url: p.github, kind: "code" as const }] : []),
+        ];
   return (
     <Layout>
       <section className="relative">
