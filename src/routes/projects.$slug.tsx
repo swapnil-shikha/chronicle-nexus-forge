@@ -64,11 +64,18 @@ function ProjectPage() {
         ) : null}
         <div className="max-w-4xl mx-auto px-6 pt-24 pb-16">
           <Link to="/projects" className="text-xs uppercase tracking-[0.3em] text-accent">← Projects</Link>
+          {p.status ? (
+            <div className="mt-6 flex flex-wrap items-center gap-3 text-[11px] uppercase tracking-[0.25em]">
+              <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground">{p.status}</span>
+              {p.category ? <span className="px-3 py-1 rounded-full border border-border text-muted-foreground">{p.category}</span> : null}
+            </div>
+          ) : null}
           <motion.h1
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             className="mt-6 font-serif text-5xl md:text-6xl leading-tight tracking-tight"
           >{p.title}</motion.h1>
+          {p.tagline ? <p className="mt-3 font-serif text-2xl text-accent italic">{p.tagline}</p> : null}
           <p className="mt-6 text-xl text-muted-foreground font-serif max-w-2xl">{p.summary}</p>
           <div className="mt-8 flex flex-wrap gap-4 text-sm">
             {p.live ? (
@@ -85,12 +92,42 @@ function ProjectPage() {
           <img src={p.cover} alt={p.title} className="w-full aspect-[16/9] object-cover" />
         </section>
       ) : null}
+      {p.metrics && p.metrics.length > 0 ? (
+        <section className="max-w-5xl mx-auto px-6 mb-16">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-border border border-border rounded-2xl overflow-hidden">
+            {p.metrics.map((m) => (
+              <div key={m.label} className="bg-card px-6 py-8 text-center">
+                <p className="font-serif text-4xl text-accent">{m.value}</p>
+                <p className="mt-2 text-[10px] uppercase tracking-[0.25em] text-muted-foreground">{m.label}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
       <section className="max-w-4xl mx-auto px-6 pb-24 grid md:grid-cols-[1fr_2fr] gap-12">
         <aside className="text-sm space-y-6">
           <div>
             <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Year</p>
             <p>{p.year}</p>
           </div>
+          {p.role ? (
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Role</p>
+              <p>{p.role}</p>
+            </div>
+          ) : null}
+          {p.duration ? (
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Timeline</p>
+              <p>{p.duration}</p>
+            </div>
+          ) : null}
+          {p.team ? (
+            <div>
+              <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Team</p>
+              <p>{p.team}</p>
+            </div>
+          ) : null}
           <div>
             <p className="text-[10px] uppercase tracking-[0.25em] text-muted-foreground mb-2">Tech stack</p>
             <ul className="space-y-1">{p.tech.map((t: string) => <li key={t}>{t}</li>)}</ul>
@@ -110,6 +147,26 @@ function ProjectPage() {
               <h2 className="font-serif text-2xl mb-4">Architecture</h2>
               <p className="font-serif text-lg text-muted-foreground">{p.architecture}</p>
             </div>
+          ) : null}
+          {p.process && p.process.length > 0 ? (
+            <div>
+              <h2 className="font-serif text-2xl mb-6">How it came together</h2>
+              <ol className="relative border-l border-border pl-8 space-y-8">
+                {p.process.map((step, i) => (
+                  <li key={step.title} className="relative">
+                    <span className="absolute -left-[41px] flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-[11px]">{i + 1}</span>
+                    <h3 className="font-serif text-xl">{step.title}</h3>
+                    <p className="mt-2 font-serif text-lg text-muted-foreground">{step.detail}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : null}
+          {p.testimonial ? (
+            <figure className="rounded-2xl bg-secondary/60 border border-border p-8">
+              <blockquote className="font-serif text-xl italic leading-relaxed">“{p.testimonial.quote}”</blockquote>
+              <figcaption className="mt-4 text-[11px] uppercase tracking-[0.25em] text-muted-foreground">{p.testimonial.author}</figcaption>
+            </figure>
           ) : null}
           {p.videoId ? (
             <div>
