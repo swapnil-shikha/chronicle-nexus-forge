@@ -2,9 +2,31 @@
   "title": "Kern — A Typographic Toolkit",
   "slug": "kern",
   "year": 2024,
+  "tagline": "Good typography, made boring and easy.",
+  "role": "Designer & sole engineer",
+  "duration": "8 months · 2023–2024",
+  "status": "shipped",
+  "team": "Solo, with two typographers reviewing",
+  "category": "Developer tooling",
   "summary": "A small, opinionated command-line and library toolkit for setting long-form text on the web. Built to make good typography boring and easy.",
   "cover": "https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1600&q=80",
   "tech": ["TypeScript", "Rust", "Node", "PostCSS"],
+  "metrics": [
+    { "label": "Weekly installs", "value": "12k" },
+    { "label": "Bundle size", "value": "38kb gz" },
+    { "label": "GitHub stars", "value": "2.4k" },
+    { "label": "Contributors", "value": "17" }
+  ],
+  "process": [
+    { "title": "Research", "detail": "Read a shelf of type manuals, then catalogued every rule a browser gets wrong by default." },
+    { "title": "Prototype", "detail": "A throwaway script that measured optical margins on 200 sample pages proved the idea in a weekend." },
+    { "title": "Core in Rust", "detail": "Measurement and hyphenation moved to a WASM core so results match across every runtime." },
+    { "title": "Polish & ship", "detail": "Docs, a Vite plugin, and a one-line install were treated as first-class features, not afterthoughts." }
+  ],
+  "testimonial": {
+    "quote": "Kern quietly fixed a decade of bad line breaks on our publication. We stopped thinking about type — which is the whole point.",
+    "author": "Editor, a long-form magazine"
+  },
   "features": [
     "Automatic optical margin correction",
     "Hyphenation-aware measure recommendations",
