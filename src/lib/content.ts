@@ -64,6 +64,13 @@ export type Note = NoteFrontmatter & {
   content: string;
 };
 
+export type ProjectScreenshot = { src: string; caption?: string };
+export type ProjectLink = {
+  label: string;
+  url: string;
+  kind?: "live" | "code" | "docs" | "package" | "article" | "design" | "other";
+};
+
 export type ProjectFrontmatter = {
   title: string;
   slug: string;
@@ -72,7 +79,8 @@ export type ProjectFrontmatter = {
   cover?: string;
   tech: string[];
   features: string[];
-  screenshots?: string[];
+  screenshots?: (string | ProjectScreenshot)[];
+  links?: ProjectLink[];
   architecture?: string;
   videoId?: string;
   github?: string;

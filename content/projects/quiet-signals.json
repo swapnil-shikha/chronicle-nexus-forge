@@ -10,17 +10,43 @@
   "category": "Publishing tool",
   "summary": "A static newsletter engine for writers who want beautiful email without the ceremony of a full platform. Compose in markdown, send with one command.",
   "cover": "https://images.unsplash.com/photo-1519337265831-281ec6cc8514?auto=format&fit=crop&w=1600&q=80",
-  "tech": ["TypeScript", "Deno", "MJML", "Postmark"],
+  "tech": [
+    "TypeScript",
+    "Deno",
+    "MJML",
+    "Postmark"
+  ],
   "metrics": [
-    { "label": "Issues sent", "value": "1.2k" },
-    { "label": "Deliverability", "value": "99.2%" },
-    { "label": "Setup time", "value": "4 min" },
-    { "label": "Monthly cost", "value": "$0" }
+    {
+      "label": "Issues sent",
+      "value": "1.2k"
+    },
+    {
+      "label": "Deliverability",
+      "value": "99.2%"
+    },
+    {
+      "label": "Setup time",
+      "value": "4 min"
+    },
+    {
+      "label": "Monthly cost",
+      "value": "$0"
+    }
   ],
   "process": [
-    { "title": "Constraints first", "detail": "No dashboard, no database — the subscriber list stays a CSV in your repo." },
-    { "title": "Render pipeline", "detail": "Markdown to MJML to bulletproof HTML, tested against a matrix of stubborn clients." },
-    { "title": "Archive as a site", "detail": "Every send writes a static page, so the newsletter doubles as a small publication." }
+    {
+      "title": "Constraints first",
+      "detail": "No dashboard, no database — the subscriber list stays a CSV in your repo."
+    },
+    {
+      "title": "Render pipeline",
+      "detail": "Markdown to MJML to bulletproof HTML, tested against a matrix of stubborn clients."
+    },
+    {
+      "title": "Archive as a site",
+      "detail": "Every send writes a static page, so the newsletter doubles as a small publication."
+    }
   ],
   "testimonial": {
     "quote": "I write, I run one command, and it looks like I hired a designer.",
@@ -32,7 +58,24 @@
     "Subscriber file kept as plain CSV",
     "Send scheduling with plain-text cron"
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Composing an issue in markdown"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80",
+      "caption": "The generated archive site"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1600&q=80",
+      "caption": "Rendered email across clients"
+    },
+    {
+      "src": "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1600&q=80",
+      "caption": "One-command send from the terminal"
+    }
+  ],
   "architecture": "A Deno CLI that renders MJML from markdown, versions the archive to git, and ships through Postmark.",
   "github": "https://github.com/example/quiet-signals",
   "challenges": [
@@ -45,5 +88,27 @@
   "future": [
     "Plugin for footnotes-as-endnotes",
     "Optional web-mentions integration"
+  ],
+  "links": [
+    {
+      "label": "Project site",
+      "url": "https://quiet-signals.example.com",
+      "kind": "live"
+    },
+    {
+      "label": "Source on GitHub",
+      "url": "https://github.com/example/quiet-signals",
+      "kind": "code"
+    },
+    {
+      "label": "Getting started",
+      "url": "https://quiet-signals.example.com/docs",
+      "kind": "docs"
+    },
+    {
+      "label": "Sample issue",
+      "url": "https://quiet-signals.example.com/archive/01",
+      "kind": "article"
+    }
   ]
 }
