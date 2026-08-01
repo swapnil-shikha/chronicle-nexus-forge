@@ -45,7 +45,23 @@ function ProjectsIndex() {
                   {p.year} · {p.tech.slice(0, 3).join(" · ")}
                 </p>
                 <h2 className="font-serif text-4xl leading-tight group-hover:text-accent transition-colors">{p.title}</h2>
+                {p.tagline ? <p className="mt-2 font-serif text-lg italic text-accent/80">{p.tagline}</p> : null}
                 <p className="mt-4 text-muted-foreground font-serif text-lg">{p.summary}</p>
+                <div className="mt-5 flex flex-wrap gap-2 text-[10px] uppercase tracking-[0.2em]">
+                  {p.status ? <span className="px-3 py-1 rounded-full bg-primary text-primary-foreground">{p.status}</span> : null}
+                  {p.role ? <span className="px-3 py-1 rounded-full border border-border text-muted-foreground">{p.role}</span> : null}
+                  {p.duration ? <span className="px-3 py-1 rounded-full border border-border text-muted-foreground">{p.duration}</span> : null}
+                </div>
+                {p.metrics && p.metrics.length > 0 ? (
+                  <div className="mt-6 flex flex-wrap gap-8">
+                    {p.metrics.slice(0, 3).map((m) => (
+                      <div key={m.label}>
+                        <p className="font-serif text-2xl text-accent">{m.value}</p>
+                        <p className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">{m.label}</p>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
                 <span className="mt-6 inline-block text-sm underline decoration-accent underline-offset-4">Read the case study →</span>
               </div>
             </Link>

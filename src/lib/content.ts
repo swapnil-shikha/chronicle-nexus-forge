@@ -81,6 +81,15 @@ export type ProjectFrontmatter = {
   lessons?: string[];
   future?: string[];
   content?: string;
+  tagline?: string;
+  role?: string;
+  duration?: string;
+  status?: "shipped" | "in progress" | "archived" | "experiment";
+  team?: string;
+  category?: string;
+  metrics?: { label: string; value: string }[];
+  process?: { title: string; detail: string }[];
+  testimonial?: { quote: string; author: string };
 };
 
 function parseMarkdown<T>(raw: string, slug: string) {
