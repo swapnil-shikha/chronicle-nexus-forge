@@ -307,14 +307,7 @@ function ProjectPage() {
               </div>
             </div>
           ) : null}
-          {p.screenshots && p.screenshots.length > 0 ? (
-            <div>
-              <h2 className="font-serif text-2xl mb-4">Screenshots</h2>
-              <div className="grid gap-4">
-                {p.screenshots.map((s: string) => (<img key={s} src={s} alt="" loading="lazy" className="w-full" />))}
-              </div>
-            </div>
-          ) : null}
+          {shots.length > 0 ? <Gallery shots={shots} title={p.title} /> : null}
           {p.challenges && p.challenges.length > 0 ? (
             <div>
               <h2 className="font-serif text-2xl mb-4">Challenges</h2>
@@ -339,6 +332,7 @@ function ProjectPage() {
               </ul>
             </div>
           ) : null}
+          {links.length > 0 ? <LinksBlock links={links} /> : null}
         </div>
       </section>
     </Layout>
